@@ -65,10 +65,6 @@
         <section class="event-sponsors reveal" aria-label="Event partners">
           <div class="event-sponsors-heading"><p class="eyebrow dark">Together with</p><h2>Event Partners</h2></div>
           <div class="event-sponsors-grid trivia-partners-grid">
-            <a class="event-sponsor-card" href="https://thinkwarestore.ca/" target="_blank" rel="noopener noreferrer" aria-label="Thinkware - visit website">
-              <img src="assets/ThinkwareLogo.png" alt="Thinkware" loading="lazy" decoding="async" draggable="false" />
-              <span class="event-sponsor-label"><strong>Thinkware</strong><span aria-hidden="true">Visit ↗</span></span>
-            </a>
             <a class="event-sponsor-card" href="https://www.instagram.com/capucars/" target="_blank" rel="noopener noreferrer" aria-label="Cap U Cars - visit Instagram">
               <img src="assets/capucars.jpg" alt="Cap U Cars" loading="lazy" decoding="async" draggable="false" />
               <span class="event-sponsor-label"><strong>Cap U Cars</strong><span aria-hidden="true">Visit ↗</span></span>
@@ -85,6 +81,7 @@
         </section>
 
         <div class="current-event-layout trivia-rsvp-layout">
+          <div class="trivia-event-details">
           <div class="trivia-event-card reveal">
             <p class="eyebrow dark">Save the date</p>
             <h2>Saturday, November 28</h2>
@@ -95,6 +92,11 @@
             </dl>
           </div>
 
+          <div class="trivia-format reveal">
+            <img src="assets/trivia%20format.png" alt="Automotive car trivia format: General Knowledge, a mix of automotive and general trivia questions; Picture Round, identify cars, parts and details from images; Car Sounds, identify the car by sound alone." width="476" height="594" loading="lazy" decoding="async" />
+          </div>
+          </div>
+
           <div class="rsvp-panel reveal" id="trivia-rsvp">
             <h2>Trivia Night RSVP</h2>
             <form class="rsvp-form" name="trivia-night-rsvp" data-trivia-rsvp-form>
@@ -102,8 +104,24 @@
               <input id="rsvp-name" type="text" name="name" autocomplete="name" required />
               <label for="rsvp-email">Email <span>(required, event updates will be sent here)</span></label>
               <input id="rsvp-email" type="email" name="email" autocomplete="email" required />
-              <label for="rsvp-vehicle">Vehicle (year, brand, model)</label>
-              <input id="rsvp-vehicle" type="text" name="vehicle" />
+              <label for="rsvp-group-size">Group Size</label>
+              <select id="rsvp-group-size" name="groupSize" required>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="13">13</option>
+                <option value="14">14</option>
+                <option value="15">15</option>
+              </select>
               <label for="rsvp-instagram">Instagram (optional, for tag)</label>
               <input id="rsvp-instagram" type="text" name="instagram" />
               <p class="rsvp-status" data-trivia-rsvp-status aria-live="polite"></p>
@@ -134,6 +152,6 @@
       <p class="copyright">© 2026 Nova North Shore. All rights reserved.</p>
     </footer>
     <script src="script.js"></script>
-    <script src="trivia-night.js"></script>
+    <script src="trivia-night.js?v=group-size-2"></script>
   </body>
 </html>

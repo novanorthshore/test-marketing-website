@@ -2,7 +2,7 @@ const { randomUUID } = require("crypto");
 const { getSheetsClient, requiredEnv } = require("./lib/google-auth");
 
 const DEFAULT_TAB = "Trivia RSVPs";
-const HEADERS = ["RSVP ID", "Submitted At", "Name", "Email", "Vehicle", "Instagram"];
+const HEADERS = ["RSVP ID", "Submitted At", "Name", "Email", "Size", "Instagram"];
 
 const jsonResponse = (statusCode, body) => ({
   statusCode,
@@ -71,7 +71,7 @@ exports.handler = async (event) => {
   const data = {
     name: cleanText(payload.name, 120),
     email: cleanText(payload.email, 254).toLowerCase(),
-    vehicle: cleanText(payload.vehicle, 200),
+    groupSize: String(payload.groupSize ?? payload.size ?? "").trim(),
     instagram: cleanText(payload.instagram, 100),
   };
 
@@ -81,6 +81,10 @@ exports.handler = async (event) => {
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
     return jsonResponse(400, { error: "Enter a valid email address." });
+  }
+
+  if (!/^(?:[1-9]|1[0-5])$/.test(data.groupSize)) {
+    return jsonResponse(400, { error: "Select a group size from 1 to 15." });
   }
 
   try {
@@ -99,7 +103,7 @@ exports.handler = async (event) => {
           new Date().toISOString(),
           safeSheetValue(data.name),
           safeSheetValue(data.email),
-          safeSheetValue(data.vehicle),
+          safeSheetValue(data.groupSize),
           safeSheetValue(data.instagram),
         ]],
       },

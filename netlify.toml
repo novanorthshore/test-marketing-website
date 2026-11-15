@@ -46,5 +46,17 @@
 
 [[redirects]]
   from = "/trivia-night"
+  to = "/triviaevent"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/trivia-night.html"
+  to = "/triviaevent"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/triviaevent"
   to = "/trivia-night.html"
   status = 200

@@ -32,7 +32,7 @@ if (triviaRsvpForm) {
         body: JSON.stringify({
           name: formData.get("name"),
           email: formData.get("email"),
-          vehicle: formData.get("vehicle"),
+          groupSize: formData.get("groupSize"),
           instagram: formData.get("instagram"),
         }),
       });
