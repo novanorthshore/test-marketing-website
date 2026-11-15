@@ -43,3 +43,8 @@
   to = "/finale-voting.html"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/trivia-night"
+  to = "/trivia-night.html"
+  status = 200
