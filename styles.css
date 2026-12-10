@@ -117,6 +117,11 @@ textarea {
   text-transform: uppercase;
 }
 
+.desktop-nav a {
+  font-size: clamp(17px, 1.25vw, 19px);
+  white-space: nowrap;
+}
+
 .desktop-nav a,
 .header-actions a,
 .mobile-nav a {
@@ -2793,6 +2798,10 @@ a.poster-button {
 }
 
 @media (max-width: 680px) {
+  .hero-video {
+    object-position: 68% center;
+  }
+
   :root {
     --header-height: 74px;
   }
