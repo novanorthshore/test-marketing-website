@@ -52,9 +52,6 @@ if (eventCarousel) {
   const cards = [...eventCarousel.querySelectorAll(".event-carousel-card")];
   const previousButton = eventCarousel.querySelector("[data-event-carousel-prev]");
   const nextButton = eventCarousel.querySelector("[data-event-carousel-next]");
-  const descriptionTitle = document.querySelector("[data-event-description-title]");
-  const descriptionMeta = document.querySelector("[data-event-description-meta]");
-  const descriptionCopy = document.querySelector("[data-event-description-copy]");
   const mobileCarousel = window.matchMedia("(max-width: 680px)");
   let activeIndex = 0;
   let touchStartX = 0;
@@ -93,10 +90,6 @@ if (eventCarousel) {
       ].join(" ");
     });
 
-    const activeCard = cards[activeIndex];
-    if (descriptionTitle) descriptionTitle.textContent = activeCard.dataset.eventTitle;
-    if (descriptionMeta) descriptionMeta.textContent = activeCard.dataset.eventMeta;
-    if (descriptionCopy) descriptionCopy.textContent = activeCard.dataset.eventDescription;
   };
 
   const goToEvent = (index) => {
@@ -108,30 +101,10 @@ if (eventCarousel) {
   nextButton?.addEventListener("click", () => goToEvent(activeIndex + 1));
 
   eventCarousel.addEventListener("click", (event) => {
-    if (event.target.closest(".event-carousel-arrow")) return;
-
     if (performance.now() < ignoreClicksUntil) {
       event.preventDefault();
       event.stopImmediatePropagation();
       return;
-    }
-
-    const activeCard = cards[activeIndex];
-    const clickedCard = event.target.closest(".event-carousel-card");
-    const activeBounds = activeCard.getBoundingClientRect();
-    let nextIndex = clickedCard && !clickedCard.classList.contains("is-active")
-      ? cards.indexOf(clickedCard)
-      : null;
-
-    // Transformed carousel cards can visually overlap. Treat clicks in the
-    // visible areas beside the active poster as clicks on the adjacent poster.
-    if (event.clientX < activeBounds.left) nextIndex = wrapIndex(activeIndex - 1);
-    if (event.clientX > activeBounds.right) nextIndex = wrapIndex(activeIndex + 1);
-
-    if (nextIndex !== null) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      goToEvent(nextIndex);
     }
   }, true);
 
@@ -176,6 +149,9 @@ if (eventCarousel) {
   eventCarousel.classList.add("is-ready");
   renderEventCarousel();
 }
+
+const sponsorCarousel = document.querySelector("[data-sponsor-carousel]");
+
 
 if (lightbox && lightboxImage && lightboxClose) {
   const closeLightbox = () => {
